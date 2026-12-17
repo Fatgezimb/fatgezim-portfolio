@@ -151,3 +151,12 @@ dt{font-weight:600}dd{color:var(--soft)}
 .hero .p{background:var(--ink);color:var(--bg);border-color:var(--ink)}.hero .p:hover{background:var(--wine);border-color:var(--wine);color:var(--bg)}.hero .b:not(.p):hover{background:var(--ink);color:var(--bg);border-color:var(--ink)}
 .hero{border-bottom:1px solid var(--line)}
 @media(prefers-color-scheme:light){:root:not([data-theme=dark]) .hero img{filter:invert(1) hue-rotate(180deg) brightness(.8) contrast(2.3)}}:root[data-theme=light] .hero img{filter:invert(1) hue-rotate(180deg) brightness(.8) contrast(2.3)}
+/* Dec 17: credential line beside the name, research kicker, contact prompt */
+.cred{display:flex;flex-direction:column;gap:2px;margin-top:16px;padding-left:14px;border-left:3px solid var(--wine)}
+.cred b{font-size:clamp(17px,1.6vw,20px);font-weight:600;line-height:1.3}
+.cred span{font-size:clamp(15px,1.3vw,17px);color:var(--soft);line-height:1.4}
+.kick{margin-top:10px;color:var(--soft);font-size:17px}
+.cv h3.sub{margin-top:32px}
+.ask{max-width:36em;margin:-6px 0 24px;color:var(--soft)}
+@media (max-width:520px){.hero .bs .b,.con .bs .b{flex:1 1 100%}}
+@media print{.cred{border-left:0;padding-left:0}}
