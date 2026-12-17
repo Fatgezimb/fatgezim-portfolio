@@ -15,5 +15,6 @@ document.querySelectorAll('video').forEach(v=>{const b=document.createElement('b
 const s=()=>{b.textContent=v.paused?'Play':'Pause';b.setAttribute('aria-label',b.textContent+' recording')};
 b.addEventListener('click',()=>{if(v.paused){delete v.dataset.off;v.play().catch(()=>{})}else{v.dataset.off=1;v.pause()}});
 v.addEventListener('play',s);v.addEventListener('pause',s);b.classList.add(v.className);s();v.closest('figure').querySelector('figcaption').append(b);seen.observe(v)});
+$('print')?.addEventListener('click',()=>print());
 $('copy')?.addEventListener('click',async()=>{try{await navigator.clipboard.writeText('fatgezimbela1@gmail.com');$('said').textContent='Email address copied.'}catch(e){$('said').textContent='Copying didn’t work here. The address is shown above.'}});
 }

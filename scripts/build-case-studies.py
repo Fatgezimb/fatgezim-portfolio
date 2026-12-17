@@ -23,6 +23,18 @@ def beat(title, text, img, alt, cap, phone_cap=None):
 
 PAGES = [
     dict(
+        slug="swath", name="Swath", line="See where a storm hit, and how many people were in its path.",
+        facts=[("My part", "Product idea and direction, with AI pair programming"), ("Built with", "JavaScript, CesiumJS and Python"), ("Status", "Working app on live and archived public data")],
+        links=[("Open Swath", "../../showcase/swath/index.html")],
+        cast=("swath", "Playing a storm day in Swath, from the first warnings to the evening peak, then flying to a hailstorm over Ohio", "Swath in use, replaying May 16, 2025."),
+        beats=[
+            ("The records are public, but scattered.", ["When hail hits a city, a roofer needs to know which neighborhoods to visit, and an insurer needs to know how many claims to expect.", "The warnings, the radar, the spotter reports and the population counts all come from different places, in different formats."], "swath-peak", "Swath showing 9.63 million people inside 43 active warnings at 5:10 PM Central on May 16, 2025", "5:10 PM Central on May 16, 2025, the busiest moment of the day."),
+            ("Each warning knows who lives inside it.", ["Swath checks 84,781 census neighborhoods against the outline of every warning and adds up the people. It does this in the browser for hundreds of warnings at once.", "Choosing one shows the hail size, the ground reports and the towns it covered. One button downloads those neighborhoods, worst first."], "swath-area", "Details of a severe storm warning in Montgomery County, Ohio, with 1,277,016 people in the path and 2.5-inch hail", "1.28 million people, 2.5-inch hail and 20 ground reports in one warning."),
+            ("It goes back to what people saw.", ["A warning is a forecast. Ground reports are what spotters, police and the public found afterward, so Swath ranks areas using both.", "Every report keeps its time, its source and the original note."], "swath-report", "A ground report of 4.5-inch hail near La Center, Kentucky", "4.5-inch hail near La Center, Kentucky, in the reporter’s own words."),
+        ],
+        result='''<section class="res2"><div class="w"><h2>Checked against a second method</h2><div class="trio"><div class="fig"><b>11 of 11</b><p>sampled warnings gave the same population when counted a different way.</p></div><div><h3>Where the data comes from</h3><p>Warnings, reports and radar are National Weather Service records served by Iowa State University. Population is from the 2020 census, and the night map is from NASA.</p></div><div><h3>What it doesn’t claim</h3><p>It counts everyone inside a warning, not confirmed damage. It finds neighborhoods, not addresses, and it should never be used for safety decisions.</p></div></div><p class="note" style="margin-top:34px">The globe approach is adapted from God’s Eye View by Bilawal Sidhu, used under the MIT License. Swath is independent and not affiliated with that project.</p></div></section>''',
+    ),
+    dict(
         slug="relay", name="Relay", line="When a design changes, Relay shows which approvals still count.",
         facts=[("My part", "Product idea, approval rules, build and tests, with AI pair programming"), ("Built with", "React and JavaScript"), ("Status", "Working prototype with fictional records")],
         links=[("Open Relay", APP + "commissioning-readiness/"), ("Source (zip)", APP + "commissioning-readiness/project.zip")],
