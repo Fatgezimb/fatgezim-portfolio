@@ -67,7 +67,7 @@ page("research", "Tracing neurons at George Mason · Zim Bela",
 <section class="res2"><div class="w"><div class="say"><h2>The poster</h2><div><p>The poster sets out why neuron shape matters, the full method and a finished reconstruction. It also describes uploading reconstructions to NeuroMorpho.Org, where other researchers can study them.</p></div></div>
 <figure class="shot"><a href="{POSTER}" aria-label="Open the full research poster as a PDF"><img loading="lazy" src="../media/poster.webp" width="2400" height="1800" alt="Research poster titled Computational Neuroscience: Tracing Neurons from the Fruit Fly Larva, by Fatgezim Bela, Sumit Nanda and Giorgio A. Ascoli"></a><figcaption>Select the poster to open the full-size PDF.</figcaption></figure>
 <div class="trio"><div><h3>What it shows</h3><p>A working method, from raw images to a digital tree, with one finished Class 4 neuron.</p></div><div><h3>What it doesn’t show</h3><p>It doesn’t compare growth between neurons or test a treatment. Those were ideas for later.</p></div><div><h3>What I wanted to study next</h3><p>How fruit fly neurons grow, and whether sodium chlorate affects spinal cord axons in mice. The larger question was why damaged axons don’t grow back.</p></div></div></div></section>
-<a class="next" href="../work/neurostack/index.html"><div class="w"><span>Related project</span><b>NeuroStack Explorer</b><p>Pick a brain cell. See when it fired, and how we know.</p></div></a>''',
+<a class="next" href="../work/billed/index.html"><div class="w"><span>See the work</span><b>Billed</b><p>What hospitals near you charge, and a way to check your own bill.</p></div></a>''',
      '<a href="../index.html#research">Back to the portfolio</a>')
 
 old = Path("home/research/george-mason-neuronal-reconstruction/index.html")
@@ -75,7 +75,7 @@ old.parent.mkdir(parents=True, exist_ok=True)
 old.write_text(f'<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><title>Tracing neurons at George Mason · Zim Bela</title><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><link rel="canonical" href="{BASE}research/"><meta http-equiv="refresh" content="0;url=../"></head><body><p><a href="../">See the research</a></p></body></html>\n')
 
 R = json.loads(Path("app/content/engineering-resume.json").read_text())
-CASE = {"Relay Commissioning Readiness": "relay", "Grid Forecast Lab": "grid-forecast"}
+CASE = {}
 e = lambda s: escape(s, quote=False)
 dates = lambda s: e(s).replace(" - ", " to ").replace("Present", "present")
 li = lambda xs: "<ul>" + "".join(f"<li>{e(x)}</li>" for x in xs) + "</ul>"

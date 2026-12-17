@@ -145,3 +145,9 @@ dt{font-weight:600}dd{color:var(--soft)}
 @media(max-width:760px){.row{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:560px){.steps{grid-template-columns:minmax(0,1fr)}}
 @media print{:root{color-scheme:light!important}body{font-size:10.5pt;line-height:1.4}body>header,.bs,footer,.skip,.row header a{display:none!important}.cvp .open{padding-top:0}.cvp .open h1{font-size:26pt}.line,.sum{font-size:11pt;margin-block:6px}.cvp section{padding-block:10px;background:none}h2{font-size:15pt}.row{padding:8px 0;break-inside:avoid}.row:first-of-type{margin-top:6px}.row h3,.trio h3{font-size:11.5pt}.trio,.cv{margin-top:8px!important}.cv li{padding:5px 0}}
+
+/* light hero: the same microscope image shown as a negative, the way it is often printed */
+.hero{background:light-dark(#fff,#020104);color:var(--ink)}.hero .in{color:var(--soft)}.hero figcaption{color:var(--soft)}
+.hero .p{background:var(--ink);color:var(--bg);border-color:var(--ink)}.hero .p:hover{background:var(--wine);border-color:var(--wine);color:var(--bg)}.hero .b:not(.p):hover{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.hero{border-bottom:1px solid var(--line)}
+@media(prefers-color-scheme:light){:root:not([data-theme=dark]) .hero img{filter:invert(1) hue-rotate(180deg) brightness(.8) contrast(2.3)}}:root[data-theme=light] .hero img{filter:invert(1) hue-rotate(180deg) brightness(.8) contrast(2.3)}

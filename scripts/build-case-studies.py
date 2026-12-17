@@ -23,6 +23,18 @@ def beat(title, text, img, alt, cap, phone_cap=None):
 
 PAGES = [
     dict(
+        slug="billed", name="Billed", line="See what hospitals near you charge, then check your own bill.",
+        facts=[("My part", "Product idea and direction, with AI pair programming"), ("Built with", "JavaScript, CesiumJS and Python"), ("Status", "Working app on 2024 Medicare data")],
+        links=[("Open Billed", "../../showcase/billed/index.html")],
+        cast=("billed", "Moving across a 3D map of hospital prices, then flying to two Tucson hospitals three miles apart", "Billed in use, from the whole country down to one city."),
+        beats=[
+            ("Every tower is a hospital.", ["The taller and redder the tower, the higher the average bill. The short white line at its base is what was paid.", "You can switch between 329 types of hospital care, and the whole map rebuilds itself for each one."], "billed-map", "3D map of average hip and knee replacement bills across the United States", "Average bills for a hip or knee replacement in 2024."),
+            ("Three miles apart, $264,629 apart.", ["In Tucson, St Joseph’s Hospital billed an average of $308,825 for a hip or knee replacement. Tucson Medical Center billed $44,196.", "What was paid was close to the same: $14,912 and $15,235. The bill and the payment have very little to do with each other."], "billed-gap", "St Joseph’s Hospital in Tucson compared with Tucson Medical Center", "The average bill at each hospital, with the average payment below."),
+            ("Then it helps you do something about it.", ["Type in the total on your bill. Billed compares it with hospitals nearby and writes a letter asking for an itemized bill, financial assistance and a lower amount.", "The check runs on your own device. Nothing you type is sent anywhere."], "billed-letter", "The bill checker showing a comparison and a letter to the hospital", "The comparison, with a letter ready to edit and send."),
+        ],
+        result='''<section class="res2"><div class="w"><h2>Checked against the government file</h2><div class="trio"><div class="fig"><b>21 of 21</b><p>sampled types of care matched the original records exactly.</p></div><div><h3>Where the data comes from</h3><p>The Centers for Medicare &amp; Medicaid Services publishes the average bill and payment at each hospital. Billed covers 2,906 hospitals.</p></div><div><h3>What it doesn’t claim</h3><p>These are averages for Medicare patients, not quotes. Patients differ, insurance contracts differ, and a hospital can say no. It isn’t legal or medical advice.</p></div></div><p class="note" style="margin-top:34px">The globe approach is adapted from God’s Eye View by Bilawal Sidhu, used under the MIT License. Billed is independent and not affiliated with that project.</p></div></section>''',
+    ),
+    dict(
         slug="swath", name="Swath", line="See where a storm hit, and how many people were in its path.",
         facts=[("My part", "Product idea and direction, with AI pair programming"), ("Built with", "JavaScript, CesiumJS and Python"), ("Status", "Working app on live and archived public data")],
         links=[("Open Swath", "../../showcase/swath/index.html")],
@@ -82,6 +94,13 @@ PAGES = [
     ),
 ]
 
+# Only these are shown. Older projects forward to the work section.
+SHOWN = ["billed", "swath"]
+for p in PAGES:
+    if p["slug"] not in SHOWN:
+        f = Path(f"home/work/{p['slug']}/index.html"); f.parent.mkdir(parents=True, exist_ok=True)
+        f.write_text(f'<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><title>Selected work · Zim Bela</title><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><link rel="canonical" href="{BASE}"><meta http-equiv="refresh" content="0;url=../../#work"></head><body><p><a href="../../#work">See the selected work</a></p></body></html>\n')
+PAGES = [p for s in SHOWN for p in PAGES if p["slug"] == s]
 for n, p in enumerate(PAGES):
     nxt = PAGES[(n + 1) % len(PAGES)]
     url = f"{BASE}work/{p['slug']}/"

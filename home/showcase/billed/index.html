@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>Billed · What hospitals charge for the same type of care</title>
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="description" content="Compare what US hospitals bill for the same procedure with what they are actually paid. Check your own bill and get a letter to send.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 32 32%22%3E%3Crect width=%2232%22 height=%2232%22 rx=%227%22 fill=%22%230a0d12%22/%3E%3Cpath d=%22M8 25V15h4v10zm6 0V7h4v18zm6 0V19h4v6z%22 fill=%22%23ff6a5c%22/%3E%3C/svg%3E">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&display=swap">  <script type="module" crossorigin src="./assets/index-BKp2hwsD.js"></script>
+  <link rel="modulepreload" crossorigin href="./assets/zip-reader-DTpPgbIm.js">
+  <link rel="stylesheet" crossorigin href="./assets/index-BjSBvmH4.css">
+</head>
+<body><div id="globe" aria-label="3D map of hospital prices"></div>
+<header><b class="logo">Billed</b><form class="find" id="find"><label class="vh" for="proc">Procedure or condition</label><select id="proc"></select><label class="vh" for="zip">ZIP code</label><input id="zip" inputmode="numeric" maxlength="5" autocomplete="postal-code" placeholder="ZIP code"><button>Go</button></form><button id="mine" type="button" class="main">Check my bill</button></header>
+<section class="now"><h1 id="n">Loading</h1><p id="s">Reading 2024 Medicare prices</p></section>
+<aside><div class="tabs" role="tablist"><button role="tab" id="ta" aria-selected="true">Biggest gaps</button><button role="tab" id="tb" aria-selected="false">All hospitals</button></div><ol id="list"></ol></aside>
+<article id="card" hidden><button id="x" type="button">Close</button><h2 id="ch"></h2><p id="cw"></p><div class="bars" id="bars"></div><p id="cc"></p><button type="button" id="other">Compare with the lowest nearby</button></article>
+<div class="key" aria-hidden="true"><span>Lower bill</span><i></i><span>Higher bill</span><b></b><span>What was paid</span></div>
+<p id="credit">Average amounts for Medicare patients in 2024, Centers for Medicare &amp; Medicaid Services. Not a quote. Imagery: NASA GIBS.</p>
+<dialog id="dlg" aria-labelledby="dh"><form id="form"><div class="dt"><h2 id="dh">Check my bill</h2><button type="button" id="dx">Close</button></div>
+<p class="sub">See how your hospital bill compares, then get a letter you can send. Nothing you type leaves this device.</p>
+<div class="grid"><label>What was it for?<select id="bp"></select></label><label>Hospital<input id="bh" list="hs" placeholder="Start typing the name" autocomplete="off"><datalist id="hs"></datalist></label><label>Total billed<input id="ba" inputmode="decimal" placeholder="$0"></label></div><button class="main">Compare my bill</button></form>
+<div id="out" hidden><p class="res" id="r1"></p><p id="r2"></p><div class="bars" id="rb"></div><h3>Your letter</h3><textarea id="letter" aria-label="Letter" rows="14"></textarea><div class="row"><button type="button" id="copy" class="main">Copy the letter</button><button type="button" id="print">Print</button><span id="said" role="status"></span></div><p class="fine">This is general information, not legal or medical advice. Medicare rates are a reference point. Hospitals don’t have to accept them, and your insurance contract may set a different price.</p></div></dialog></body></html>
