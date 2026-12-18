@@ -160,3 +160,19 @@ dt{font-weight:600}dd{color:var(--soft)}
 .ask{max-width:36em;margin:-6px 0 24px;color:var(--soft)}
 @media (max-width:520px){.hero .bs .b,.con .bs .b{flex:1 1 100%}}
 @media print{.cred{border-left:0;padding-left:0}}
+/* Dec 17 expand: the real Swath download, shown as a table that scrolls inside itself on phones */
+.tbl{margin-top:28px;overflow-x:auto;border:1px solid var(--line);border-radius:14px;-webkit-overflow-scrolling:touch}
+.tbl:focus-visible{outline:2px solid var(--wine);outline-offset:3px}
+.tbl table{width:100%;min-width:640px;border-collapse:collapse;font-size:15px;font-variant-numeric:tabular-nums}
+.tbl th,.tbl td{padding:12px 16px;text-align:left;white-space:nowrap;border-bottom:1px solid var(--line)}
+.tbl th{font-weight:600;font-size:13px;color:var(--soft)}.tbl tr:last-child td{border-bottom:0}
+.tbl td:nth-child(2),.tbl td:nth-child(3),.tbl th:nth-child(2),.tbl th:nth-child(3){text-align:right}
+/* More work: the four earlier projects, below Billed and Swath */
+.more4{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:48px clamp(24px,3vw,40px);margin-top:36px}
+.more4 article{display:flex;flex-direction:column}
+.more4 img{width:100%;height:auto;border-radius:14px;border:1px solid var(--line)}
+.more4 h3{font-size:24px;margin-top:18px}.more4 p{margin-top:6px;color:var(--soft)}
+.more4 .k{margin-top:12px;color:var(--ink)}.more4 .k b{font-size:20px;letter-spacing:-.02em;margin-right:6px}
+.more4 .bs{margin-top:auto;padding-top:16px}
+@media(max-width:760px){.more4{grid-template-columns:minmax(0,1fr)}}
+.steps p{margin-top:6px}

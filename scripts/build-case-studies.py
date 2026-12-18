@@ -31,7 +31,19 @@ PAGES = [
             ("Every tower is a hospital.", ["The taller and redder the tower, the higher the average bill. The short white line at its base is what was paid.", "You can switch between 329 types of hospital care, and the whole map rebuilds itself for each one."], "billed-map", "3D map of average hip and knee replacement bills across the United States", "Average bills for a hip or knee replacement in 2024."),
             ("Three miles apart, $264,629 apart.", ["In Tucson, St Joseph’s Hospital billed an average of $308,825 for a hip or knee replacement. Tucson Medical Center billed $44,196.", "What was paid was close to the same: $14,912 and $15,235. The bill and the payment have very little to do with each other."], "billed-gap", "St Joseph’s Hospital in Tucson compared with Tucson Medical Center", "The average bill at each hospital, with the average payment below."),
             ("Then it helps you do something about it.", ["Type in the total on your bill. Billed compares it with hospitals nearby and writes a letter asking for an itemized bill, financial assistance and a lower amount.", "The check runs on your own device. Nothing you type is sent anywhere."], "billed-letter", "The bill checker showing a comparison and a letter to the hospital", "The comparison, with a letter ready to edit and send."),
+            ("It isn’t just one surgery.", ["Choose any of the 329 types of care and the headline rewrites itself. For sepsis with major complications, the most common hospital stay in the file, the highest average bill is 59 times the lowest.", "Medicare names care with billing codes like “Septicemia or severe sepsis without MV &gt;96 hours with MCC.” Billed gives 53 of them a name a patient would use, and spells out the abbreviations in the rest."], "billed-sepsis", "Billed showing sepsis with major complications, where the highest average bill is 59 times the lowest", "Sepsis with major complications: $10,088 at one hospital, $591,962 at another.", "Sepsis: the highest average bill is 59 times the lowest."),
         ],
+        extra='''<section class="res2"><div class="w"><h2>The pattern across the whole file</h2><div class="trio"><div class="fig"><b>4.5 times</b><p>For the typical hospital and type of care, the average bill was 4.5 times the average payment.</p></div><div class="fig"><b>81%</b><p>of average bills were more than 3 times the average payment. 40% were more than 5 times.</p></div><div class="fig"><b>$454 billion</b><p>billed for the 4.93 million Medicare hospital stays on the map. Hospitals were paid $90 billion.</p></div></div><p class="note" style="margin-top:34px">Worked out from the same 144,317 averages the map uses. Each total multiplies an average by its number of stays.</p></div></section>
+<section class="beat"><div class="w"><div class="say"><h2>How it’s built</h2><div><p>One Python script turns the government file into something a phone can load. The app is plain JavaScript on a 3D globe.</p></div></div>
+<ol class="steps">
+<li><h3>Pull the whole file</h3><p>The script downloads every row of the 2024 Medicare inpatient file from the CMS data service, 5,000 rows at a time.</p></li>
+<li><h3>Put each hospital on the map</h3><p>Hospitals are listed by ZIP code, so each one goes at the center of its ZIP code from the Census Bureau. PO box ZIP codes have no area, so they use the middle of their region.</p></li>
+<li><h3>Keep what can be compared</h3><p>Types of care billed at fewer than 25 hospitals are left out. That leaves 329 types of care at 2,906 hospitals.</p></li>
+<li><h3>Make it small</h3><p>All 144,317 prices are packed into one 1.7 MB file that loads once. Every comparison after that runs in the browser.</p></li>
+<li><h3>Find the gaps</h3><p>For each type of care, the app pairs every two hospitals within 30 miles of each other and ranks the pairs by how far apart their bills are.</p></li>
+<li><h3>Write the letter</h3><p>The bill check and the letter are built on the device from the numbers you enter, so nothing about your bill leaves it.</p></li>
+</ol></div></section>
+''',
         result='''<section class="res2"><div class="w"><h2>Checked against the government file</h2><div class="trio"><div class="fig"><b>21 of 21</b><p>sampled types of care matched the original records exactly.</p></div><div><h3>Where the data comes from</h3><p>The Centers for Medicare &amp; Medicaid Services publishes the average bill and payment at each hospital. Billed covers 2,906 hospitals.</p></div><div><h3>What it doesn’t claim</h3><p>These are averages for Medicare patients, not quotes. Patients differ, insurance contracts differ, and a hospital can say no. It isn’t legal or medical advice.</p></div></div><p class="note" style="margin-top:34px">The globe approach is adapted from God’s Eye View by Bilawal Sidhu, used under the MIT License. Billed is independent and not affiliated with that project.</p></div></section>''',
     ),
     dict(
@@ -43,7 +55,23 @@ PAGES = [
             ("The records are public, but scattered.", ["When hail hits a city, a roofer needs to know which neighborhoods to visit, and an insurer needs to know how many claims to expect.", "The warnings, the radar, the spotter reports and the population counts all come from different places, in different formats."], "swath-peak", "Swath showing 9.63 million people inside 43 active warnings at 5:10 PM Central on May 16, 2025", "5:10 PM Central on May 16, 2025, the busiest moment of the day."),
             ("Each warning knows who lives inside it.", ["Swath checks 84,781 census neighborhoods against the outline of every warning and adds up the people. It does this in the browser for hundreds of warnings at once.", "Choosing one shows the hail size, the ground reports and the towns it covered. One button downloads those neighborhoods, worst first."], "swath-area", "Details of a severe storm warning in Montgomery County, Ohio, with 1,277,016 people in the path and 2.5-inch hail", "1.28 million people, 2.5-inch hail and 20 ground reports in one warning."),
             ("It goes back to what people saw.", ["A warning is a forecast. Ground reports are what spotters, police and the public found afterward, so Swath ranks areas using both.", "Every report keeps its time, its source and the original note."], "swath-report", "A ground report of 4.5-inch hail near La Center, Kentucky", "4.5-inch hail near La Center, Kentucky, in the reporter’s own words."),
+            ("Any storm day since 2008.", ["Pick a date, or one of the big outbreaks, and Swath rebuilds the day: the radar, every warning and every report, hour by hour.", "On April 27, 2011, 29 tornado warnings were active at once at 7:40 PM Central, with 5.49 million people inside the warnings."], "swath-2011", "Swath replaying April 27, 2011, with 5.49 million people inside 47 active warnings, 29 of them for tornadoes", "April 27, 2011, at 7:40 PM Central.", "April 27, 2011, at 7:40 PM Central."),
         ],
+        extra='''<section class="res2"><div class="w"><h2>What the download looks like</h2><p class="lead" style="max-width:40em">The first rows of the real file for May 16, 2025, exactly as Swath saves it. Each row is one census tract. Tracts where a tornado was reported come first, then those with the largest hail. The file also gives each tract’s latitude and longitude.</p>
+<div class="tbl" role="region" aria-label="First rows of the download" tabindex="0"><table><thead><tr><th scope="col">County</th><th scope="col">People</th><th scope="col">Warnings</th><th scope="col">Tornado reported</th><th scope="col">Largest hail</th><th scope="col">First warning (UTC)</th></tr></thead><tbody>
+<tr><td>Ballard County, KY</td><td>3,975</td><td>3</td><td>yes</td><td>4.5 in</td><td>21:27</td></tr><tr><td>Ballard County, KY</td><td>2,333</td><td>3</td><td>yes</td><td>4.5 in</td><td>21:27</td></tr><tr><td>Ballard County, KY</td><td>1,420</td><td>3</td><td>yes</td><td>4.5 in</td><td>21:27</td></tr><tr><td>Alexander County, IL</td><td>1,030</td><td>3</td><td>yes</td><td>4.5 in</td><td>20:57</td></tr><tr><td>Alexander County, IL</td><td>899</td><td>3</td><td>yes</td><td>4.5 in</td><td>20:57</td></tr><tr><td>Owen County, IN</td><td>4,921</td><td>6</td><td>yes</td><td>4 in</td><td>22:02</td></tr>
+</tbody></table></div><p class="note sm" style="margin-top:10px">Swipe the table sideways to see every column.</p>
+<div class="trio" style="margin-top:44px"><div class="fig"><b>14,389</b><p>census tracts were inside at least one warning that day.</p></div><div class="fig"><b>780</b><p>counties had at least one of those tracts.</p></div><div class="fig"><b>55.9 million</b><p>people lived in them, counted once each, however many warnings they were under.</p></div></div></div></section>
+<section class="beat"><div class="w"><div class="say"><h2>How it’s built</h2><div><p>One Python script packs the census. The app pulls the weather records for the day you pick and does the counting in the browser.</p></div></div>
+<ol class="steps">
+<li><h3>Pack the census</h3><p>Every one of the 84,781 census tracts, with its center of population and its 2020 headcount, goes into one 1 MB file. Together they hold 334.7 million people.</p></li>
+<li><h3>Fetch the day</h3><p>For the date you pick, the app asks Iowa State University’s archive of National Weather Service records for every warning outline and every ground report.</p></li>
+<li><h3>Count the people</h3><p>A tract is in a warning when its center of population falls inside the warning’s outline. The app adds up the people for every warning on the map.</p></li>
+<li><h3>Match the reports</h3><p>A ground report belongs to a warning when it falls inside the outline, from 10 minutes before the warning began to 20 minutes after it ended.</p></li>
+<li><h3>Show the radar</h3><p>Radar comes as map tiles for the same moment. For days before 2011 the app switches to the older radar product on its own.</p></li>
+<li><h3>Hand it off</h3><p>The download is a plain spreadsheet file, so a crew or an adjuster can open it in anything.</p></li>
+</ol></div></section>
+''',
         result='''<section class="res2"><div class="w"><h2>Checked against a second method</h2><div class="trio"><div class="fig"><b>11 of 11</b><p>sampled warnings gave the same population when counted a different way.</p></div><div><h3>Where the data comes from</h3><p>Warnings, reports and radar are National Weather Service records served by Iowa State University. Population is from the 2020 census, and the night map is from NASA.</p></div><div><h3>What it doesn’t claim</h3><p>It counts everyone inside a warning, not confirmed damage. It finds neighborhoods, not addresses, and it should never be used for safety decisions.</p></div></div><p class="note" style="margin-top:34px">The globe approach is adapted from God’s Eye View by Bilawal Sidhu, used under the MIT License. Swath is independent and not affiliated with that project.</p></div></section>''',
     ),
     dict(
@@ -94,8 +122,8 @@ PAGES = [
     ),
 ]
 
-# Only these are shown. Older projects forward to the work section.
-SHOWN = ["billed", "swath"]
+# Billed and Swath lead; the four earlier projects follow under More work.
+SHOWN = ["billed", "swath", "relay", "grid-forecast", "caregiver-academy", "neurostack"]
 for p in PAGES:
     if p["slug"] not in SHOWN:
         f = Path(f"home/work/{p['slug']}/index.html"); f.parent.mkdir(parents=True, exist_ok=True)
@@ -132,7 +160,7 @@ for n, p in enumerate(PAGES):
 <div class="open"><div class="w"><h1>{p['name']}</h1><p class="line">{p['line']}</p><div class="bs">{links}</div>
 {cast(*p['cast'])}
 <dl>{facts}</dl></div></div>
-{"".join(beat(*b) for b in p["beats"])}{p["result"]}
+{"".join(beat(*b) for b in p["beats"])}{p.get("extra", "")}{p["result"]}
 <a class="next" href="../{nxt['slug']}/index.html"><div class="w"><span>Next project</span><b>{nxt['name']}</b><p>{nxt['line']}</p></div></a>
 </main>
 <footer><div class="w"><span>© 2026 Fatgezim Bela</span><a href="../../index.html#work">All work</a></div></footer>
