@@ -1,9 +1,9 @@
 {
-const $=i=>document.getElementById(i),root=document.documentElement,mq=matchMedia('(prefers-color-scheme:dark)');
-const dark=()=>root.dataset.theme?root.dataset.theme==='dark':mq.matches;
+const $=i=>document.getElementById(i),root=document.documentElement;
+const dark=()=>root.dataset.theme==='dark';
 const label=()=>{$('theme').textContent=dark()?'Light':'Dark';$('theme').setAttribute('aria-label',dark()?'Switch to light mode':'Switch to dark mode')};
-try{const t=localStorage.getItem('zim-theme');if(t)root.dataset.theme=t}catch(e){}
-label();mq.addEventListener('change',label);new MutationObserver(label).observe(root,{attributes:true,attributeFilter:['data-theme']});
+try{const t=localStorage.getItem('zim-theme');if(t==='dark'||t==='light')root.dataset.theme=t}catch(e){}
+label();new MutationObserver(label).observe(root,{attributes:true,attributeFilter:['data-theme']});
 $('theme').addEventListener('click',()=>{root.dataset.theme=dark()?'light':'dark';try{localStorage.setItem('zim-theme',root.dataset.theme)}catch(e){}});
 const menu=o=>{$('nav').classList.toggle('open',o);$('menu').setAttribute('aria-expanded',o);$('menu').textContent=o?'Close':'Menu'};
 $('menu').addEventListener('click',()=>menu(!$('nav').classList.contains('open')));

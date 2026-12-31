@@ -28,6 +28,7 @@ def page(slug, title, desc, share, cls, body, foot):
 {icon}
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&display=swap">
 <link rel="stylesheet" href="../site.css">
+<script>try{{var t=localStorage.getItem('zim-theme');if(t==='dark'||t==='light')document.documentElement.dataset.theme=t}}catch(e){{}}</script>
 </head>
 <body class="{cls}">
 <a class="skip" href="#top">Skip to the page</a>
